@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#08050c">
+  <meta name="description" content="DISTORT Downloader — neon video and audio downloader interface.">
+  <link rel="icon" type="image/png" href="assets/distort-logo.png">
+  <title>DISTORTED DOWNLOADER</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="ambient ambient-red"></div><div class="ambient ambient-purple"></div>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Distorted Downloader home">
+        <img class="brand-logo" src="assets/distort-logo.png" alt="Distort Downloader logo">
+        <div class="brand-copy"><strong>DISTORT</strong><small>DOWNLOADER <b>///</b></small></div>
+      </a>
+      <div class="top-actions">
+        <button class="icon-btn crown" title="Premium features" aria-label="Premium">♛</button>
+        <button class="icon-btn" id="settingsTop" title="Settings" aria-label="Settings">⚙</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="panel input-panel">
+        <label class="section-label" for="urlInput"><span class="link-symbol">↗</span> PASTE YOUR <em>LINK</em></label>
+        <div class="url-row">
+          <span class="url-icon">↗</span>
+          <input id="urlInput" type="url" placeholder="https://www.youtube.com/watch?v=..." autocomplete="url">
+          <button class="copy-btn" id="pasteBtn" aria-label="Paste from clipboard" title="Paste">▢</button>
+        </div>
+        <button class="action-btn analyze-btn" id="analyzeBtn"><span>⇩</span> ANALYZE LINK <b>///</b></button>
+        <p class="hint" id="hintText">PUBLIC VIDEO LINKS • YOUTUBE • INSTAGRAM • SUPPORTED SITES</p>
+      </section>
+
+      <section class="panel preview-panel" id="previewPanel">
+        <div class="thumb-wrap">
+          <div class="thumb-placeholder" id="thumbPlaceholder"><span>▶</span><small>VIDEO PREVIEW</small></div>
+          <img id="thumbnail" alt="Video thumbnail" hidden>
+          <span class="duration" id="duration"></span>
+        </div>
+        <div class="video-info">
+          <div class="platform" id="platform"><span class="platform-dot"></span> WAITING FOR LINK</div>
+          <h1 id="videoTitle">Your video will appear here</h1>
+          <p id="videoUploader">Paste a public video link to begin</p>
+          <p class="metadata" id="videoMeta">◉  — views &nbsp; · &nbsp; ◷ — duration</p>
+        </div>
+      </section>
+
+      <section class="panel options-panel">
+        <div class="tabs">
+          <button class="tab active" data-mode="video">▣ &nbsp; VIDEO</button>
+          <button class="tab" data-mode="audio">♫ &nbsp; AUDIO</button>
+        </div>
+        <div class="options-content">
+          <div class="quality-list" id="qualityList">
+            <button class="quality" data-quality="360">360p</button>
+            <button class="quality" data-quality="720">720p</button>
+            <button class="quality selected" data-quality="1080">1080p</button>
+            <button class="quality" data-quality="2160">4K <span class="crown-mini">♛</span></button>
+          </div>
+          <div class="format-box">
+            <label for="formatSelect">▤ &nbsp; Format</label>
+            <select id="formatSelect"><option value="mp4">MP4</option><option value="webm">WEBM</option></select>
+          </div>
+        </div>
+        <p class="option-note" id="optionNote">Available resolutions are detected from the pasted video link.</p>
+      </section>
+
+      <section class="download-section">
+        <button class="action-btn download-btn" id="downloadBtn" disabled><span>⇩</span> DOWNLOAD <b>»»</b></button>
+        <div class="status-row"><span class="status-light"></span><strong id="statusText">READY TO ANALYZE</strong><div class="progress-track"><i id="progressBar"></i></div><span id="progressPct">0%</span></div>
+      </section>
+
+      <section class="quick-grid">
+        <button class="quick-card" data-view="queue"><span>▰</span>Batch<br>Queue</button>
+        <button class="quick-card" id="clipboardCard"><span>▤</span>Clipboard<br>Detect</button>
+        <button class="quick-card" data-view="history"><span>◴</span>Download<br>History</button>
+        <button class="quick-card" data-view="storage"><span>▦</span>Storage<br>Manager</button>
+      </section>
+
+      <section class="panel secondary-panel" id="secondaryPanel" hidden>
+        <div class="secondary-heading"><h2 id="secondaryTitle">DOWNLOAD HISTORY</h2><button id="closeSecondary">✕</button></div>
+        <div id="secondaryContent" class="secondary-content">Nothing here yet.</div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-view="home"><span>◆</span>Home</button>
+      <button class="nav-item" data-view="queue"><span>☷</span>Queue</button>
+      <button class="nav-item" data-view="library"><span>▶</span>Library</button>
+      <button class="nav-item" data-view="settings"><span>⚙</span>Settings</button>
+    </nav>
+    <footer class="system-footer"><span></span> SYSTEM ONLINE <b>≋</b></footer>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>

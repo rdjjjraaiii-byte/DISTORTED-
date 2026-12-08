@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: distorted-downloader
+    runtime: docker
+    plan: free
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
